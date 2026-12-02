@@ -17,5 +17,14 @@
     "youtubeId": "o9Ql5rQJlQg",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "3",
+    "agentKey": "booking-agent",
+    "title": "Booking Agent 데모",
+    "description": "Joule 대화로 항공·호텔 예약",
+    "youtubeId": "Wt-9pKE235c",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
