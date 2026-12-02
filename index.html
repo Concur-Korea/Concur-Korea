@@ -120,6 +120,28 @@
       flex-wrap: wrap;
     }
 
+    [data-tip] { position: relative; }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1A2766;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 999;
+    }
+    [data-tip]:hover::after { opacity: 1; }
+    .site-nav [data-tip]::after { bottom: auto; top: calc(100% + 8px); }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -134,6 +156,7 @@
       cursor: pointer;
       text-decoration: none;
       transition: background 0.15s;
+      position: relative;
     }
     .btn-primary:hover { background: #004EA0; }
 
@@ -150,6 +173,8 @@
       border: 1.5px solid rgba(255,255,255,0.5);
       cursor: pointer;
       text-decoration: none;
+      position: relative;
+    }
       transition: border-color 0.15s, background 0.15s;
     }
     .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
@@ -681,8 +706,7 @@
     <a href="#home">홈</a>
     <a href="#solution">솔루션 소개</a>
     <a href="#videos">데모 영상</a>
-    <a href="mailto:hyunsoo.park@sap.com">문의하기</a>
-  </nav>
+    <a href="mailto:hyunsoo.park@sap.com" data-tip="hyunsoo.park@sap.com">문의하기</a>
 </header>
 
 <!-- HERO -->
@@ -698,8 +722,8 @@
       <h1 class="hero-title">AI로 혁신하는<br><span class="hl">출장·경비 관리</span></h1>
       <p class="hero-desc">사전 품의부터 예약, 증빙, 정산, 운영까지<br>E2E 전 과정에 Agentic AI Agent를 적용하여<br>출장자와 회사가 함께 만족하는 시스템</p>
       <div class="hero-btns">
-        <a href="mailto:hyunsoo.park@sap.com" class="btn-primary">데모 신청하기</a>
-        <a href="mailto:hyunsoo.park@sap.com" class="btn-outline">솔루션 문의</a>
+        <a href="mailto:hyunsoo.park@sap.com" class="btn-primary" data-tip="hyunsoo.park@sap.com">데모 신청하기</a>
+        <a href="mailto:hyunsoo.park@sap.com" class="btn-outline" data-tip="hyunsoo.park@sap.com">솔루션 문의</a>
       </div>
     </div>
     <div class="hero-video" id="heroVideo" onclick="openFirstVideo()">
