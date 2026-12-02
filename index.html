@@ -275,49 +275,25 @@
     }
 
     /* Process step cells */
-    /* Process step row — single flex row spanning all 5 columns */
     .g-process-row {
       grid-column: span 5;
       display: flex;
       align-items: stretch;
       padding: 8px 0;
+      gap: 6px;
     }
 
     .step-box {
       flex: 1;
-      min-width: 0;
       background: #0057B8;
-      /* 왼쪽 오목(받음) + 오른쪽 볼록(내보냄) */
-      clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 0% 100%, 18px 50%);
-      padding: 10px 26px;
+      border-radius: 4px;
+      padding: 10px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      margin-right: -18px;
     }
-
-    /* 첫 타일: 왼쪽 평평 */
-    .step-box:first-child {
-      clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 0% 100%);
-      border-radius: 4px 0 0 4px;
-    }
-
-    /* 마지막 타일: 오른쪽 평평 */
-    .step-box:last-child {
-      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 18px 50%);
-      margin-right: 0;
-      border-radius: 0 4px 4px 0;
-    }
-
-    /* 뒤 타일이 앞 타일 위에 오도록 z-index */
-    .step-box:nth-child(1) { z-index: 1; }
-    .step-box:nth-child(2) { z-index: 2; }
-    .step-box:nth-child(3) { z-index: 3; }
-    .step-box:nth-child(4) { z-index: 4; }
-    .step-box:nth-child(5) { z-index: 5; }
 
     .step-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
     .step-prod { font-size: 10px; color: rgba(255,255,255,0.85); }
