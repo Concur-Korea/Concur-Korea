@@ -3,136 +3,481 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>영상 갤러리</title>
+  <title>SAP Concur Korea | 영상 갤러리</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue-primary: #0057B8;
+      --blue-light: #00A1E0;
+      --blue-grad-start: #00B4F0;
+      --blue-grad-end: #0070C0;
+      --navy: #1A2766;
+      --navy-hero: #071A3E;
+      --white: #ffffff;
+      --gray-bg: #F5F7FA;
+      --gray-border: #E4EAF6;
+      --text-muted: #6B7A99;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0a0f1e;
-      color: #e8eaf0;
-      min-height: 100vh;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--navy);
     }
 
-    header {
-      background: linear-gradient(135deg, #003366 0%, #0057b8 100%);
-      padding: 24px 32px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
-    }
-
-    header .logo {
-      font-size: 22px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    header .logo span { color: #5bc0f8; }
-
-    header .subtitle {
-      font-size: 13px;
-      color: rgba(255,255,255,0.65);
-      margin-top: 4px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 40px 24px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: #c8d8f0;
-      margin-bottom: 24px;
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: #fff;
+      height: 64px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 2px solid var(--blue-primary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
     }
 
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(255,255,255,0.1);
+    .site-nav { display: flex; gap: 36px; }
+    .site-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .site-nav a:hover { color: var(--blue-primary); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 420px;
+      background: var(--navy-hero);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
     }
 
-    .video-grid {
+    .geo { position: absolute; inset: 0; }
+    .geo-1 { background: #0C2252; clip-path: polygon(42% 0, 100% 0, 100% 100%, 55% 100%); }
+    .geo-2 { background: #122A65; clip-path: polygon(52% 0, 100% 0, 100% 58%); }
+    .geo-3 { background: #0E2050; clip-path: polygon(62% 100%, 100% 68%, 100% 100%); }
+    .geo-4 { background: #18326E; clip-path: polygon(50% 20%, 72% 0, 100% 0, 100% 42%, 68% 55%); opacity: 0.65; }
+    .geo-5 { background: #0A1D48; clip-path: polygon(44% 60%, 65% 45%, 80% 70%, 60% 100%, 38% 100%); opacity: 0.5; }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 64px 48px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
     }
 
-    .video-card {
-      background: #131c2e;
-      border-radius: 10px;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(91,192,248,0.45);
+      border-radius: 20px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .hl { color: #5BC0F8; }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.68);
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      background: var(--blue-primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #004EA0; }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      background: transparent;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
+
+    .hero-video {
+      position: relative;
+      border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+      aspect-ratio: 16/9;
+      background: rgba(255,255,255,0.05);
     }
+    .hero-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .video-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(0,87,184,0.3);
-      border-color: rgba(91,192,248,0.3);
-    }
-
-    .thumbnail-wrap {
-      position: relative;
-      padding-bottom: 56.25%;
-      background: #0d1526;
-    }
-
-    .thumbnail-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .play-btn {
+    .hero-play {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(0,0,0,0.3);
+      background: rgba(0,0,0,0.25);
       transition: background 0.2s;
     }
+    .hero-video:hover .hero-play { background: rgba(0,0,0,0.1); }
 
-    .video-card:hover .play-btn { background: rgba(0,0,0,0.1); }
-
-    .play-icon {
-      width: 52px;
-      height: 52px;
+    .hero-play-icon {
+      width: 64px;
+      height: 64px;
       background: rgba(0,87,184,0.9);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 20px rgba(0,87,184,0.5);
+    }
+    .hero-video:hover .hero-play-icon { transform: scale(1.08); background: var(--blue-primary); }
+    .hero-play-icon svg { width: 24px; height: 24px; fill: #fff; margin-left: 4px; }
+
+    /* ── AI AGENT SECTION ── */
+    .ai-section {
+      background: #fff;
+      padding: 64px 24px;
+      border-top: 1px solid var(--gray-border);
     }
 
-    .video-card:hover .play-icon {
-      transform: scale(1.1);
-      background: #0057b8;
+    .ai-inner { max-width: 1140px; margin: 0 auto; }
+
+    .ai-intro {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--navy);
+      margin-bottom: 28px;
     }
 
-    .play-icon svg {
+    .ai-diagram {
+      border: 1px solid #BEC8DC;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .ai-diagram-title {
+      background: #2D3A5A;
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Single grid — all rows share identical column widths → perfect alignment */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 90px repeat(5, 1fr);
+    }
+
+    .g-label {
+      background: #1A2766;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+      border-right: 1px solid #2D3D74;
+      border-bottom: 1px solid #BEC8DC;
+    }
+
+    /* Process step cells */
+    .g-process {
+      background: #071A3E;
+      padding: 12px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #BEC8DC;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+    }
+
+    .g-process[data-arrow]::after {
+      content: '▶';
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 10px;
+      z-index: 2;
+    }
+
+    .step-box {
+      background: #0D2A5E;
+      border-radius: 20px;
+      padding: 8px 10px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .step-name { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .step-prod { font-size: 10px; color: rgba(255,255,255,0.65); }
+
+    /* Agent cells — numbered (row 1) */
+    .g-agent {
+      padding: 10px 8px;
+      background: #fff;
+      border-bottom: 1px solid #E4EAF6;
+      border-right: 1px solid #E4EAF6;
+      border-top: 3px solid var(--blue-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Agent cells — non-numbered (row 2) */
+    .g-agent-alt {
+      padding: 10px 8px;
+      background: #FAFBFF;
+      border-bottom: 1px solid #E4EAF6;
+      border-right: 1px solid #E4EAF6;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .a-num {
       width: 20px;
       height: 20px;
-      fill: #fff;
-      margin-left: 3px;
+      background: var(--blue-primary);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      flex-shrink: 0;
     }
 
-    .card-info { padding: 14px 16px; }
+    .a-title { font-size: 11.5px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+    .a-desc  { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+    .a-avail { font-size: 10px; color: var(--blue-primary); font-weight: 500; margin-top: 2px; }
+
+    /* Best Flow cell */
+    .g-bestflow {
+      padding: 12px;
+      border-bottom: 1px solid #E4EAF6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flow-bar {
+      background: var(--blue-primary);
+      border-radius: 4px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .flow-step { font-size: 11px; font-weight: 600; color: #fff; }
+    .flow-arr  { font-size: 10px; color: rgba(255,255,255,0.6); }
+
+    .effect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .effect-box {
+      background: var(--gray-bg);
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #3A4A6B;
+      line-height: 1.55;
+    }
+
+    .effect-who { font-size: 12px; font-weight: 700; color: var(--navy); display: block; margin-bottom: 3px; }
+
+    .ai-banner { background: #071A3E; padding: 22px 32px; text-align: center; }
+    .ai-banner-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .ai-banner-desc { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+    /* ── GALLERY SECTION ── */
+    .gallery-section {
+      background: var(--gray-bg);
+      padding: 64px 24px;
+      border-top: 1px solid var(--gray-border);
+    }
+
+    .gallery-inner { max-width: 1140px; margin: 0 auto; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background: var(--blue-primary);
+      border-radius: 2px;
+    }
+
+    .video-count { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .video-card.placeholder { cursor: default; }
+    .video-card.placeholder:hover {
+      transform: none;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+
+    .placeholder-thumb {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #EEF3FF;
+      color: #BCC6DC;
+    }
+    .placeholder-thumb span { font-size: 11px; }
+
+    .g-agent.has-video, .g-agent-alt.has-video {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .g-agent.has-video:hover, .g-agent-alt.has-video:hover { background: #EEF5FF; }
+
+    .video-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+      border: 1px solid var(--gray-border);
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,87,184,0.14);
+    }
+
+    .thumb-wrap { position: relative; padding-bottom: 56.25%; background: #E4EAF6; }
+    .thumb-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .card-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.18);
+      transition: background 0.2s;
+    }
+    .video-card:hover .card-play { background: rgba(0,0,0,0.05); }
+
+    .card-play-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 16px rgba(0,87,184,0.4);
+    }
+    .video-card:hover .card-play-icon { transform: scale(1.1); }
+    .card-play-icon svg { width: 19px; height: 19px; fill: #fff; margin-left: 3px; }
+
+    .card-body { padding: 16px 18px 14px; }
 
     .card-title {
       font-size: 15px;
       font-weight: 600;
-      color: #e0e8f8;
+      color: var(--navy);
       margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
@@ -141,205 +486,479 @@
 
     .card-desc {
       font-size: 13px;
-      color: rgba(255,255,255,0.45);
-      margin-bottom: 10px;
-      white-space: nowrap;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.5;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--gray-border);
     }
 
-    .card-date { font-size: 11px; color: rgba(255,255,255,0.3); }
-
-    .card-tags { display: flex; gap: 4px; }
-
+    .card-date { font-size: 11px; color: #AAB4CB; }
+    .card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
     .tag {
       font-size: 10px;
-      padding: 2px 8px;
+      font-weight: 500;
+      padding: 3px 9px;
       border-radius: 20px;
-      background: rgba(0,87,184,0.25);
-      color: #5bc0f8;
-      border: 1px solid rgba(91,192,248,0.2);
+      background: #EEF3FF;
+      color: var(--blue-primary);
+      border: 1px solid #D6E4FA;
     }
 
-    .empty {
-      text-align: center;
-      padding: 60px 20px;
-      color: rgba(255,255,255,0.3);
-      font-size: 15px;
-    }
-
-    /* Modal */
+    /* ── MODAL ── */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(5,15,40,0.8);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      backdrop-filter: blur(4px);
     }
-
     .modal-overlay.active { display: flex; }
 
-    .modal-content {
-      background: #111827;
+    .modal-box {
+      background: #fff;
       border-radius: 12px;
       width: 100%;
-      max-width: 860px;
+      max-width: 920px;
       overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      animation: modalIn 0.2s ease;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      animation: fadeUp 0.22s ease;
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to   { opacity: 1; transform: scale(1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .modal-header {
-      padding: 16px 20px;
+    .modal-head {
+      padding: 18px 24px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: #F8FAFF;
+      border-bottom: 1px solid var(--gray-border);
     }
 
-    .modal-title { font-size: 16px; font-weight: 600; color: #e8eaf0; }
-    .modal-meta { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+    .modal-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .modal-date { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
 
     .modal-close {
       background: none;
       border: none;
-      color: rgba(255,255,255,0.5);
+      color: #AAB4CB;
       font-size: 22px;
       cursor: pointer;
-      padding: 0 4px;
       line-height: 1;
+      padding: 2px 4px;
       transition: color 0.15s;
     }
+    .modal-close:hover { color: var(--navy); }
 
-    .modal-close:hover { color: #fff; }
+    .video-frame { position: relative; padding-bottom: 56.25%; height: 0; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .modal-desc {
-      padding: 16px 20px;
+    .modal-body {
+      padding: 16px 24px;
       font-size: 14px;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.6;
+      color: var(--text-muted);
+      line-height: 1.65;
+      border-top: 1px solid var(--gray-border);
     }
 
-    @media (max-width: 600px) {
-      header { padding: 16px 20px; }
-      .container { padding: 24px 16px; }
+    /* ── FOOTER ── */
+    .site-footer {
+      background: #1c1c1c;
+      color: #fff;
+      padding-top: 48px;
+    }
+
+    .footer-links {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 48px 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .footer-col-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #444;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      font-size: 13px;
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+
+    .footer-bottom-wrap { border-top: 1px solid #333; }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-social-label { font-size: 13px; color: #888; margin-right: 4px; }
+
+    .social-icon {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      transition: color 0.15s;
+      text-decoration: none;
+    }
+    .social-icon:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .site-header { padding: 0 20px; }
+      .site-nav { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding: 40px 20px; gap: 32px; }
+      .hero-title { font-size: 26px; }
+      .ai-section { padding: 40px 16px; }
+      .ai-diagram { overflow-x: auto; }
+      .ai-diagram > * { min-width: 700px; }
+      .gallery-section { padding: 40px 16px; }
       .video-grid { grid-template-columns: 1fr; }
+      .site-footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">SAP <span>Ariba</span></div>
-  <div class="subtitle">영상 갤러리</div>
+<!-- HEADER -->
+<header class="site-header">
+  <a href="#home">
+    <img src="logo-concur.png" alt="SAP Concur" height="36" style="display:block;">
+  </a>
+  <nav class="site-nav">
+    <a href="#home">홈</a>
+    <a href="#solution">솔루션 소개</a>
+    <a href="#videos">데모 영상</a>
+    <a href="mailto:hyunsoo.park@sap.com">문의하기</a>
+  </nav>
 </header>
 
-<div class="container">
-  <div class="section-title">전체 영상</div>
-  <div class="video-grid" id="videoGrid">
-    <div class="empty">영상을 불러오는 중...</div>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="geo geo-1"></div>
+  <div class="geo geo-2"></div>
+  <div class="geo geo-3"></div>
+  <div class="geo geo-4"></div>
+  <div class="geo geo-5"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Agentic AI · SAP Joule · E2E Automation</div>
+      <h1 class="hero-title">AI로 혁신하는<br><span class="hl">출장·경비 관리</span></h1>
+      <p class="hero-desc">사전 품의부터 예약, 증빙, 정산, 운영까지<br>E2E 전 과정에 Agentic AI Agent를 적용하여<br>출장자와 회사가 함께 만족하는 시스템</p>
+      <div class="hero-btns">
+        <a href="mailto:hyunsoo.park@sap.com" class="btn-primary">데모 신청하기</a>
+        <a href="mailto:hyunsoo.park@sap.com" class="btn-outline">솔루션 문의</a>
+      </div>
+    </div>
+    <div class="hero-video" id="heroVideo" onclick="openFirstVideo()">
+      <img id="heroThumb" src="" alt="대표 영상" style="display:none;">
+      <div class="hero-play">
+        <div class="hero-play-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
+<!-- AI AGENT SECTION -->
+<section class="ai-section" id="solution">
+  <div class="ai-inner">
+    <p class="ai-intro">SAP Concur는 사전 품의부터 예약·증빙·정산·운영까지 E2E 전 과정에 AI Agent를 적용하여 출장자의 편의와 회사의 통제를 함께 높입니다.</p>
+
+    <div class="ai-diagram">
+      <div class="ai-diagram-title">구현 이미지</div>
+
+      <div class="ai-grid">
+
+        <!-- Row 1: E2E 업무 프로세스 -->
+        <div class="g-label">E2E 업무<br>프로세스</div>
+        <div class="g-process" data-arrow>
+          <div class="step-box"><div class="step-name">사전 품의</div><div class="step-prod">Concur Request</div></div>
+        </div>
+        <div class="g-process" data-arrow>
+          <div class="step-box"><div class="step-name">출장 예약</div><div class="step-prod">Concur Travel</div></div>
+        </div>
+        <div class="g-process" data-arrow>
+          <div class="step-box"><div class="step-name">출장 중·증빙</div><div class="step-prod">Mobile·ExpenseIt</div></div>
+        </div>
+        <div class="g-process" data-arrow>
+          <div class="step-box"><div class="step-name">정산·검증</div><div class="step-prod">Concur Expense</div></div>
+        </div>
+        <div class="g-process">
+          <div class="step-box"><div class="step-name">운영·지원</div><div class="step-prod">Joule·관리자</div></div>
+        </div>
+
+        <!-- Row 2+3: Concur AI·Agent label spans 2 rows -->
+        <div class="g-label" style="grid-row: span 2; border-bottom: none;">
+          Concur<br>AI·Agent<br>
+          <span style="font-size:9px;font-weight:400;opacity:0.75;">(Agentic AI)</span>
+        </div>
+
+        <!-- Row 2: Numbered agents -->
+        <div class="g-agent has-video" onclick="scrollToAgent('request-assistant')"><div class="a-num">1</div><div class="a-title">Request Assistant</div><div class="a-desc">출장 비용 추정으로 사전 품의 작성 지원</div><div class="a-avail">Available · Request</div></div>
+        <div class="g-agent has-video" onclick="scrollToAgent('booking-agent')"><div class="a-num">2</div><div class="a-title">Booking Agent</div><div class="a-desc">Joule 대화로 항공·호텔 예약</div><div class="a-avail">Available · Joule Base</div></div>
+        <div class="g-agent has-video" onclick="scrollToAgent('expense-automation')"><div class="a-num">3</div><div class="a-title">Expense Automation Agent</div><div class="a-desc">카드·영수증 기반 경비 보고서 자동 작성</div><div class="a-avail">Available · Joule Premium</div></div>
+        <div class="g-agent has-video" onclick="scrollToAgent('expense-validation')"><div class="a-num">4</div><div class="a-title">Expense Report Validation</div><div class="a-desc">제출 보고서의 누락·오류 점검</div><div class="a-avail">Available · Joule Premium</div></div>
+        <div class="g-agent has-video" onclick="scrollToAgent('conversational-help')"><div class="a-num">5</div><div class="a-title">Conversational Help Search</div><div class="a-desc">Joule 대화형 도움말·문의 응답</div><div class="a-avail">Available · Joule Base</div></div>
+
+        <!-- Row 3: Non-numbered agents -->
+        <div class="g-agent-alt has-video" onclick="scrollToAgent('meeting-location')"><div class="a-title">Meeting Location Planner</div><div class="a-desc">참석자 기준 회의 장소·일정 제안</div><div class="a-avail">Available · Joule Premium</div></div>
+        <div class="g-agent-alt has-video" onclick="scrollToAgent('travel-policy')"><div class="a-title">Travel Policy Tips</div><div class="a-desc">예약 단계의 출장 정책 안내</div><div class="a-avail">Available · Expense</div></div>
+        <div class="g-agent-alt has-video" onclick="scrollToAgent('receipt-analysis')"><div class="a-title">Receipt Analysis Agent</div><div class="a-desc">영수증 분석·경비 항목 자동 생성</div><div class="a-avail">Available · ExpenseIt</div></div>
+        <div class="g-agent-alt has-video" onclick="scrollToAgent('pre-submit-audit')"><div class="a-title">Pre-Submit Audit Agent</div><div class="a-desc">제출 전 정책·중복 사전 점검</div><div class="a-avail">Available · Expense</div></div>
+        <div class="g-agent-alt"><div class="a-title">Policy Navigator</div><div class="a-desc">회사 출장·경비 정책 질의응답</div><div class="a-avail">Available · Joule Base</div></div>
+
+        <!-- Row 4: Best Flow & 기대 효과 -->
+        <div class="g-label" style="border-bottom: none;">Best Flow &amp;<br>기대 효과</div>
+        <div class="g-bestflow" style="grid-column: span 5;">
+          <div class="flow-bar">
+            <span class="flow-step">Request Assistant</span><span class="flow-arr">▶</span>
+            <span class="flow-step">Booking Agent</span><span class="flow-arr">▶</span>
+            <span class="flow-step">Expense Automation Agent</span><span class="flow-arr">▶</span>
+            <span class="flow-step">Expense Report Validation</span><span class="flow-arr">▶</span>
+            <span class="flow-step">Conversational Help Search</span>
+          </div>
+          <div class="effect-grid">
+            <div class="effect-box"><span class="effect-who">출장자</span>대화형 신청·예약과 영수증 기반 자동 작성으로 입력·문의 부담 감소</div>
+            <div class="effect-box"><span class="effect-who">회사(승인자·재무)</span>사전 점검·정책 안내로 반려·위반을 줄이고 처리 속도 향상</div>
+          </div>
+        </div>
+
+      </div><!-- /ai-grid -->
+
+      <div class="ai-banner">
+        <div class="ai-banner-title">AI 시대에 맞는 출장·경비 시스템, SAP Concur</div>
+        <div class="ai-banner-desc">사전 품의부터 예약·증빙·정산·운영까지 E2E 전 과정에 Agentic AI를 적용하여, 출장자와 회사가 함께 만족하는 시스템을 제공합니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="videos">
+  <div class="gallery-inner">
+    <div class="section-heading">
+      <h2 class="section-title">전체 영상 <span class="video-count" id="videoCount"></span></h2>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:60px;color:#AAB4CB;">영상을 불러오는 중...</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <div class="footer-col">
+      <div class="footer-col-title">About SAP</div>
+      <ul>
+        <li><a href="https://www.sap.com/about/company.html" target="_blank" rel="noopener">Company Information</a></li>
+        <li><a href="https://news.sap.com/" target="_blank" rel="noopener">News and Press</a></li>
+        <li><a href="https://www.sap.com/about/events.html" target="_blank" rel="noopener">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Privacy Information</div>
+      <ul>
+        <li><a href="https://www.sites.design/privacy-policy/" target="_blank" rel="noopener">Privacy</a></li>
+        <li><a href="https://www.sap.com/about/legal/terms-of-use.html" target="_blank" rel="noopener">Terms of Use</a></li>
+        <li><a href="https://www.sites.design/cookie-policy/" target="_blank" rel="noopener">Cookie Preference</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Site Information</div>
+      <ul>
+        <li><a href="https://www.sap.com/about/legal/impressum.html" target="_blank" rel="noopener">Legal Disclosure</a></li>
+        <li><a href="https://www.sap.com/about/legal/copyright.html" target="_blank" rel="noopener">Copyright</a></li>
+        <li><a href="https://www.sap.com/about/legal/trademark.html" target="_blank" rel="noopener">Trademark</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom-wrap">
+    <div class="footer-bottom">
+      <a href="https://www.sap.com/korea/index.html?geotargeting_redirect=true" target="_blank" rel="noopener">
+        <img src="logo-sap.png" alt="SAP" height="34" style="display:block;">
+      </a>
+      <div class="footer-social">
+        <span class="footer-social-label">Find us on</span>
+        <a href="https://www.facebook.com/SAP" target="_blank" rel="noopener" class="social-icon" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://x.com/sap" target="_blank" rel="noopener" class="social-icon" title="Twitter / X">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/user/SAP" target="_blank" rel="noopener" class="social-icon" title="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.52V8.48L15.5 12z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/sap/posts/?feedView=all" target="_blank" rel="noopener" class="social-icon" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
-  <div class="modal-content">
-    <div class="modal-header">
+  <div class="modal-box">
+    <div class="modal-head">
       <div>
         <div class="modal-title" id="modalTitle"></div>
-        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-date" id="modalDate"></div>
       </div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
-    <div class="video-wrapper">
+    <div class="video-frame">
       <iframe id="modalIframe" allowfullscreen
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
       </iframe>
     </div>
-    <div class="modal-desc" id="modalDesc"></div>
+    <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
 <script>
+  const INLINE_VIDEOS = [];
+
+  const AGENT_SLOTS = [
+    { key:'request-assistant',  name:'Request Assistant' },
+    { key:'booking-agent',      name:'Booking Agent' },
+    { key:'expense-automation', name:'Expense Automation Agent' },
+    { key:'expense-validation', name:'Expense Report Validation' },
+    { key:'conversational-help',name:'Conversational Help Search' },
+    { key:'meeting-location',   name:'Meeting Location Planner' },
+    { key:'travel-policy',      name:'Travel Policy Tips' },
+    { key:'receipt-analysis',   name:'Receipt Analysis Agent' },
+    { key:'pre-submit-audit',   name:'Pre-Submit Audit Agent' },
+    { key:'policy-navigator',   name:'Policy Navigator', noVideo:true }
+  ];
+
   let videos = [];
 
   async function loadVideos() {
+    if (location.protocol === 'file:') {
+      videos = INLINE_VIDEOS; renderHero(videos); renderGrid(videos); return;
+    }
     try {
       const res = await fetch('videos.json?t=' + Date.now());
       videos = await res.json();
-      renderGrid(videos);
-    } catch (e) {
-      document.getElementById('videoGrid').innerHTML =
-        '<div class="empty">영상 목록을 불러올 수 없습니다.</div>';
-    }
+    } catch(e) { videos = INLINE_VIDEOS; }
+    renderHero(videos); renderGrid(videos);
+  }
+
+  function renderHero(list) {
+    const v = list.find(x => x.featured) || list[0];
+    if (!v) return;
+    const img = document.getElementById('heroThumb');
+    img.src = `https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg`;
+    img.onerror = () => { img.src = `https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg`; };
+    img.style.display = 'block';
+    document.getElementById('heroVideo').onclick = () => openModal(v.id);
   }
 
   function renderGrid(list) {
-    const grid = document.getElementById('videoGrid');
-    if (!list.length) {
-      grid.innerHTML = '<div class="empty">등록된 영상이 없습니다.</div>';
-      return;
-    }
-    grid.innerHTML = list.map(v => `
-      <div class="video-card" onclick="openModal('${v.id}')">
-        <div class="thumbnail-wrap">
-          <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg"
-               alt="${v.title}" loading="lazy">
-          <div class="play-btn">
-            <div class="play-icon">
+    const filled = list.filter(v => v.agentKey).length;
+    document.getElementById('videoCount').textContent = `(${filled}개)`;
+
+    document.getElementById('videoGrid').innerHTML = AGENT_SLOTS.map(slot => {
+      if (slot.noVideo) return `
+        <div class="video-card placeholder" id="slot-${slot.key}">
+          <div class="thumb-wrap"><div class="placeholder-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>영상 없음</span>
+          </div></div>
+          <div class="card-body"><div class="card-title">${slot.name}</div></div>
+        </div>`;
+
+      const v = list.find(x => x.agentKey === slot.key);
+      if (!v) return `
+        <div class="video-card placeholder" id="slot-${slot.key}">
+          <div class="thumb-wrap"><div class="placeholder-thumb">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+            <span>영상 준비 중</span>
+          </div></div>
+          <div class="card-body"><div class="card-title">${slot.name}</div></div>
+        </div>`;
+
+      return `
+        <div class="video-card" id="slot-${slot.key}" onclick="openModal('${v.id}')">
+          <div class="thumb-wrap">
+            <img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title}" loading="lazy">
+            <div class="card-play"><div class="card-play-icon">
               <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${v.title}</div>
+            <div class="card-desc">${v.description || ''}</div>
+            <div class="card-footer">
+              <span class="card-date">${v.date || ''}</span>
+              <div class="card-tags">${(v.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
             </div>
           </div>
-        </div>
-        <div class="card-info">
-          <div class="card-title">${v.title}</div>
-          <div class="card-desc">${v.description || ''}</div>
-          <div class="card-footer">
-            <span class="card-date">${v.date || ''}</span>
-            <div class="card-tags">
-              ${(v.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-    `).join('');
+        </div>`;
+    }).join('');
+  }
+
+  function scrollToAgent(key) {
+    const el = document.getElementById('slot-' + key);
+    if (!el) return;
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+    el.style.outline = '2.5px solid #0057B8';
+    el.style.outlineOffset = '2px';
+    setTimeout(() => { el.style.outline = ''; el.style.outlineOffset = ''; }, 1800);
   }
 
   function openModal(id) {
     const v = videos.find(x => x.id === id);
     if (!v) return;
     document.getElementById('modalTitle').textContent = v.title;
-    document.getElementById('modalMeta').textContent = v.date || '';
-    document.getElementById('modalDesc').textContent = v.description || '';
-    document.getElementById('modalIframe').src =
-      `https://www.youtube.com/embed/${v.youtubeId}?autoplay=1`;
+    document.getElementById('modalDate').textContent = v.date || '';
+    document.getElementById('modalBody').textContent = v.description || '';
+    document.getElementById('modalIframe').src = `https://www.youtube.com/embed/${v.youtubeId}?autoplay=1`;
     document.getElementById('modalOverlay').classList.add('active');
   }
 
@@ -348,13 +967,10 @@
     document.getElementById('modalIframe').src = '';
   }
 
-  document.getElementById('modalOverlay').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
+  document.getElementById('modalOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
   });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal();
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
   loadVideos();
 </script>
