@@ -427,40 +427,39 @@
     .g-agent-alt.has-video {
       cursor: pointer;
       position: relative;
-      padding-bottom: 30px;
-      overflow: hidden;
       transition: transform 0.18s, box-shadow 0.18s;
-      border: 1.5px solid transparent;
     }
 
     .g-agent.has-video::after,
     .g-agent-alt.has-video::after {
-      content: '▶  데모 보기';
+      content: '▶';
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
       background: var(--blue-primary);
       color: #fff;
-      font-size: 10px;
-      font-weight: 700;
+      border-radius: 50%;
+      font-size: 8px;
+      line-height: 22px;
       text-align: center;
-      padding: 5px 0;
-      letter-spacing: 0.5px;
-      transition: background 0.15s;
+      text-indent: 1px;
+      opacity: 0.7;
+      transition: opacity 0.15s, transform 0.15s;
     }
 
     .g-agent.has-video:hover,
     .g-agent-alt.has-video:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0,87,184,0.28);
-      border-color: var(--blue-primary);
+      box-shadow: 0 6px 18px rgba(0,87,184,0.25);
       background: #EEF5FF;
     }
 
     .g-agent.has-video:hover::after,
     .g-agent-alt.has-video:hover::after {
-      background: #003E8C;
+      opacity: 1;
+      transform: scale(1.2);
     }
 
     .video-card {
