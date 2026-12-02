@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "1",
+    "agentKey": "request-assistant",
+    "title": "Request Assistant 데모",
+    "description": "출장 비용 추정으로 사전 품의 작성 지원",
+    "youtubeId": "EmNu0IoemhA",
+    "date": "2026-12",
+    "tags": ["데모"],
+    "featured": true
+  }
+]
