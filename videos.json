@@ -62,5 +62,14 @@
     "youtubeId": "NmRwZoH1ESg",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "8",
+    "agentKey": "pre-submit-audit",
+    "title": "Pre-Submit Audit Agent 데모",
+    "description": "제출 전 정책·중복 사전 점검",
+    "youtubeId": "Toeity2UoYM",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
