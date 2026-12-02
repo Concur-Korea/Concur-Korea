@@ -26,5 +26,14 @@
     "youtubeId": "Wt-9pKE235c",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "4",
+    "agentKey": "travel-policy",
+    "title": "Travel Policy Tips 데모",
+    "description": "예약 단계의 출장 정책 안내",
+    "youtubeId": "QulDH9eBXSg",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
