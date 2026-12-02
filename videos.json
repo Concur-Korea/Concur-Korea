@@ -44,5 +44,14 @@
     "youtubeId": "-nnterW8OIM",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "6",
+    "agentKey": "receipt-analysis",
+    "title": "Receipt Analysis Agent 데모",
+    "description": "영수증 분석·경비 항목 자동 생성",
+    "youtubeId": "QfGmagKDXOA",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
