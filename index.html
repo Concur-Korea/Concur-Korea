@@ -212,6 +212,7 @@
       border: 1px solid #BEC8DC;
       border-radius: 8px;
       overflow: hidden;
+      background: #D8E2F0;
     }
 
     .ai-diagram-title {
@@ -228,6 +229,8 @@
     .ai-grid {
       display: grid;
       grid-template-columns: 90px repeat(5, 1fr);
+      gap: 5px;
+      padding: 5px;
     }
 
     .g-label {
@@ -284,9 +287,9 @@
     .g-agent {
       padding: 10px 8px;
       background: #fff;
-      border-bottom: 1px solid #E4EAF6;
-      border-right: 1px solid #E4EAF6;
       border-top: 3px solid var(--blue-primary);
+      border-radius: 0 0 4px 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -296,8 +299,8 @@
     .g-agent-alt {
       padding: 10px 8px;
       background: #FAFBFF;
-      border-bottom: 1px solid #E4EAF6;
-      border-right: 1px solid #E4EAF6;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -426,40 +429,14 @@
     .g-agent.has-video,
     .g-agent-alt.has-video {
       cursor: pointer;
-      position: relative;
       transition: transform 0.18s, box-shadow 0.18s;
-    }
-
-    .g-agent.has-video::after,
-    .g-agent-alt.has-video::after {
-      content: '▶';
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 22px;
-      height: 22px;
-      background: var(--blue-primary);
-      color: #fff;
-      border-radius: 50%;
-      font-size: 8px;
-      line-height: 22px;
-      text-align: center;
-      text-indent: 1px;
-      opacity: 0.7;
-      transition: opacity 0.15s, transform 0.15s;
     }
 
     .g-agent.has-video:hover,
     .g-agent-alt.has-video:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0,87,184,0.25);
+      box-shadow: 0 8px 20px rgba(0,87,184,0.28);
       background: #EEF5FF;
-    }
-
-    .g-agent.has-video:hover::after,
-    .g-agent-alt.has-video:hover::after {
-      opacity: 1;
-      transform: scale(1.2);
     }
 
     .video-card {
