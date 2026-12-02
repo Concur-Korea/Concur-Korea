@@ -8,5 +8,14 @@
     "date": "2026-12",
     "tags": ["데모"],
     "featured": true
+  },
+  {
+    "id": "2",
+    "agentKey": "meeting-location",
+    "title": "Meeting Location Planner 데모",
+    "description": "참석자 기준 회의 장소·일정 제안",
+    "youtubeId": "o9Ql5rQJlQg",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
