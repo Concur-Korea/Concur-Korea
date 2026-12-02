@@ -71,5 +71,14 @@
     "youtubeId": "Toeity2UoYM",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "9",
+    "agentKey": "conversational-help",
+    "title": "Conversational Help Search 데모",
+    "description": "Joule 대화형 도움말·문의 응답",
+    "youtubeId": "RkufVZFkX4M",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
