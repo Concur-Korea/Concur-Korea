@@ -35,5 +35,14 @@
     "youtubeId": "QulDH9eBXSg",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "5",
+    "agentKey": "expense-automation",
+    "title": "Expense Automation Agent 데모",
+    "description": "카드·영수증 기반 경비 보고서 자동 작성",
+    "youtubeId": "-nnterW8OIM",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
