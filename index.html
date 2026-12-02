@@ -275,31 +275,52 @@
     }
 
     /* Process step cells */
-    .g-process {
-      background: transparent;
-      padding: 10px 0;
+    /* Process step row — single flex row spanning all 5 columns */
+    .g-process-row {
+      grid-column: span 5;
       display: flex;
+      align-items: stretch;
+      padding: 8px 0;
+    }
+
+    .step-box {
+      flex: 1;
+      min-width: 0;
+      background: #0057B8;
+      /* 왼쪽 오목(받음) + 오른쪽 볼록(내보냄) */
+      clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 0% 100%, 18px 50%);
+      padding: 10px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
+      margin-right: -18px;
     }
 
-    .g-process[data-arrow]::after { display: none; }
-
-    .step-box {
-      background: #0057B8;
-      clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-      padding: 10px 20px;
-      text-align: center;
-      width: 100%;
-      border-radius: 0;
+    /* 첫 타일: 왼쪽 평평 */
+    .step-box:first-child {
+      clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 0% 100%);
+      border-radius: 4px 0 0 4px;
     }
 
-    .step-box.first-step {
-      clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 0% 100%);
-      border-radius: 3px 0 0 3px;
+    /* 마지막 타일: 오른쪽 평평 */
+    .step-box:last-child {
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 18px 50%);
+      margin-right: 0;
+      border-radius: 0 4px 4px 0;
     }
-    .step-prod { font-size: 10px; color: rgba(255,255,255,0.65); }
+
+    /* 뒤 타일이 앞 타일 위에 오도록 z-index */
+    .step-box:nth-child(1) { z-index: 1; }
+    .step-box:nth-child(2) { z-index: 2; }
+    .step-box:nth-child(3) { z-index: 3; }
+    .step-box:nth-child(4) { z-index: 4; }
+    .step-box:nth-child(5) { z-index: 5; }
+
+    .step-name { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .step-prod { font-size: 10px; color: rgba(255,255,255,0.85); }
 
     /* Agent cells — numbered (row 1) */
     .g-agent {
@@ -744,19 +765,11 @@
 
         <!-- Row 1: E2E 업무 프로세스 -->
         <div class="g-label">E2E 업무<br>프로세스</div>
-        <div class="g-process" data-arrow>
-          <div class="step-box first-step"><div class="step-name">사전 품의</div><div class="step-prod">Concur Request</div></div>
-        </div>
-        <div class="g-process" data-arrow>
+        <div class="g-process-row">
+          <div class="step-box"><div class="step-name">사전 품의</div><div class="step-prod">Concur Request</div></div>
           <div class="step-box"><div class="step-name">출장 예약</div><div class="step-prod">Concur Travel</div></div>
-        </div>
-        <div class="g-process" data-arrow>
           <div class="step-box"><div class="step-name">출장 중·증빙</div><div class="step-prod">Mobile·ExpenseIt</div></div>
-        </div>
-        <div class="g-process" data-arrow>
           <div class="step-box"><div class="step-name">정산·검증</div><div class="step-prod">Concur Expense</div></div>
-        </div>
-        <div class="g-process">
           <div class="step-box"><div class="step-name">운영·지원</div><div class="step-prod">Joule·관리자</div></div>
         </div>
 
