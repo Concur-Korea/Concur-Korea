@@ -53,5 +53,14 @@
     "youtubeId": "QfGmagKDXOA",
     "date": "2026-12",
     "tags": ["데모"]
+  },
+  {
+    "id": "7",
+    "agentKey": "expense-validation",
+    "title": "Expense Report Validation 데모",
+    "description": "제출 보고서의 누락·오류 점검",
+    "youtubeId": "NmRwZoH1ESg",
+    "date": "2026-12",
+    "tags": ["데모"]
   }
 ]
