@@ -1,13 +1,21 @@
 [
   {
+    "id": "0",
+    "title": "SAP Concur 소개",
+    "description": "SAP Concur 도입부 영상",
+    "youtubeId": "OyW0ccgJsKo",
+    "date": "2026-12",
+    "tags": ["소개"],
+    "featured": true
+  },
+  {
     "id": "1",
     "agentKey": "request-assistant",
     "title": "Request Assistant 데모",
     "description": "출장 비용 추정으로 사전 품의 작성 지원",
     "youtubeId": "EmNu0IoemhA",
     "date": "2026-12",
-    "tags": ["데모"],
-    "featured": true
+    "tags": ["데모"]
   },
   {
     "id": "2",
